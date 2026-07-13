@@ -7,9 +7,10 @@ import path from 'path';
 dotenv.config();
 
 const app = express();
+const allowedOrigins = ['https://www.artopt.io', 'http://localhost:5173', 'http://localhost:4173', 'http://localhost:8080'];
 app.use(
   cors({
-    origin: ['https://www.artopt.io'],
+    origin: allowedOrigins,
   })
 );
 app.use(express.json());
